@@ -13,6 +13,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Ctext x='32' y='45' font-family='Pretendard,sans-serif' font-size='40' fill='%23FFFFFF' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Ctext x='32' y='45' font-family='Pretendard,sans-serif' font-size='40' fill='%23FFFFFF' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script>
+/* 연말 시즌(11/15~1/5)에만 켜지는 홀리데이 테마. 미리보기: ?xmas=1, 끄기: ?xmas=0 */
+(function(){var q=new URLSearchParams(location.search).get('xmas'),d=new Date(),m=d.getMonth()+1,dd=d.getDate();
+var on=q==='1'||(q!=='0'&&((m===11&&dd>=15)||m===12||(m===1&&dd<=5)));
+if(on)document.documentElement.classList.add('xmas');})();
+</script>
 <style>
 :root{
   --paper:#FFFFFF;
@@ -509,6 +515,73 @@ html[lang="ja"] .store{font-size:9.5px;padding:13px 17px}
   .opts.single .opt{display:grid;grid-template-columns:22px 1fr;column-gap:10px;align-items:center}
   .opts.single .opt .ic{grid-row:span 2;margin:0}
 }
+
+/* ---------- 홀리데이 에디션 (html.xmas) ----------
+   흑백 포스터 구도는 그대로 두고, 색은 단색 3개만 얹는다: 크랜베리·파인·골드(그라데이션 없음).
+   시그니처 = 우상단 큰 "S"를 선물 리본이 가로지르는 구도. */
+:root.xmas{
+  --xm-red:#A3262F;--xm-pine:#1F3D2E;--xm-gold:#B8914A;
+  --intro-accent:var(--xm-red);--accent:var(--xm-pine);--accent-soft:rgba(31,61,46,.4);
+  --intro-line:rgba(163,38,47,.28);
+}
+.xmas #scr-intro::before{color:rgba(163,38,47,.08)}
+.xmas .intro-title em{color:var(--xm-pine)}
+.xmas .intro-eyebrow::after{content:' · HOLIDAY 2026';color:var(--xm-red);font-weight:700}
+.xmas .intro-sub::after{
+  content:'Merry Christmas & Happy New Year';display:block;margin-top:12px;
+  font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--xm-red);
+}
+.xmas .store.sel{border-color:var(--xm-pine);color:var(--xm-pine);background:rgba(31,61,46,.08)}
+.xmas .btn-start{background:var(--xm-red);box-shadow:0 14px 28px rgba(163,38,47,.22)}
+.xmas .brand{color:var(--xm-pine)}
+/* 리본: S 위를 세로로 지나가는 띠 + 금색 가장자리 */
+.xmas .stage:has(#scr-intro.on)::before{
+  content:'';position:fixed;z-index:-1;top:0;height:min(34vh,260px);right:max(27vw,calc(50% - 250px));width:22px;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 12px),0 100%);
+  background:var(--xm-red);opacity:.92;pointer-events:none;
+}
+.xmas-snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.xmas-snow.front{z-index:3}
+.xmas-snow i{position:absolute;top:-60px;left:var(--x);width:var(--s);height:var(--s);animation:xmFall var(--d) linear var(--dl) infinite}
+.xmas-snow b{display:block;width:100%;height:100%;background:var(--c);opacity:var(--o);filter:blur(var(--bl));
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cg id='a'%3E%3Cpath d='M24 3v42M24 11l-6-5M24 11l6-5M24 37l-6 5M24 37l6 5M24 20l-4-3M24 20l4-3M24 28l-4 3M24 28l4 3'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate(60 24 24)'/%3E%3Cuse href='%23a' transform='rotate(120 24 24)'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cg id='a'%3E%3Cpath d='M24 3v42M24 11l-6-5M24 11l6-5M24 37l-6 5M24 37l6 5M24 20l-4-3M24 20l4-3M24 28l-4 3M24 28l4 3'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate(60 24 24)'/%3E%3Cuse href='%23a' transform='rotate(120 24 24)'/%3E%3C/svg%3E") center/contain no-repeat;
+  animation:xmSway var(--sw) ease-in-out var(--dl) infinite alternate}
+@keyframes xmFall{to{transform:translateY(calc(100vh + 120px))}}
+@keyframes xmSway{from{transform:translateX(-22px) rotate(-40deg)}to{transform:translateX(22px) rotate(50deg)}}
+@media (prefers-reduced-motion:reduce){.xmas-snow{display:none!important}}
+
+/* --- 설문·분석·결과·가챠 화면 --- */
+:root.xmas{--xm-ice:#8FB3C9}
+.xmas .stage::after{content:'';position:fixed;z-index:60;top:0;left:0;right:0;height:6px;pointer-events:none;
+  background:repeating-linear-gradient(135deg,var(--xm-red) 0 10px,#fff 10px 20px)}
+.xmas .q-step b{color:var(--xm-red)}
+.xmas .prog{height:6px;border-radius:6px;background:rgba(163,38,47,.12)}
+.xmas .prog i{background:repeating-linear-gradient(135deg,var(--xm-red) 0 8px,#fff 8px 14px);border-radius:6px}
+.xmas .opt.sel{border-color:var(--xm-pine);background:rgba(31,61,46,.07);box-shadow:0 0 0 1px var(--xm-pine)}
+.xmas .opt.sel .ic,.xmas .opt.sel .l{color:var(--xm-pine)}
+.xmas .q-title,.xmas .r-title{color:var(--xm-pine)}
+.xmas .q-title::before,.xmas .r-head::before{
+  content:'';display:block;width:26px;height:26px;margin:0 auto 14px;background:var(--xm-red);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cg id='a'%3E%3Cpath d='M24 3v42M24 11l-6-5M24 11l6-5M24 37l-6 5M24 37l6 5M24 20l-4-3M24 20l4-3M24 28l-4 3M24 28l4 3'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate(60 24 24)'/%3E%3Cuse href='%23a' transform='rotate(120 24 24)'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cg id='a'%3E%3Cpath d='M24 3v42M24 11l-6-5M24 11l6-5M24 37l-6 5M24 37l6 5M24 20l-4-3M24 20l4-3M24 28l-4 3M24 28l4 3'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate(60 24 24)'/%3E%3Cuse href='%23a' transform='rotate(120 24 24)'/%3E%3C/svg%3E") center/contain no-repeat}
+.xmas .spray [fill="var(--ink)"]{fill:var(--xm-pine)}
+.xmas .spray [stroke="var(--ink)"]{stroke:var(--xm-pine)}
+.xmas .spray .mist{fill:var(--xm-red)}
+.xmas .load-notes{color:var(--xm-pine)}
+.xmas .load-msg{color:var(--xm-red)}
+.xmas .r-eyebrow,.xmas .rank-tag,.xmas .r-match b,.xmas .r-fam{color:var(--xm-red)}
+.xmas .j-k{color:var(--xm-pine);font-weight:700}
+.xmas .rcard.first{border:1.5px solid var(--xm-red);background:#FDF5F4;box-shadow:0 12px 32px rgba(163,38,47,.12)}
+.xmas .r-story{border-left-color:var(--xm-gold)}
+.xmas .chip{background:rgba(31,61,46,.08);color:var(--xm-pine)}
+.xmas .badge.excl{background:var(--xm-red);border-color:var(--xm-red)}
+.xmas .r-notice{background:rgba(31,61,46,.06);border-color:rgba(31,61,46,.3)}
+.xmas .notice-badge{color:var(--xm-red)}
+.xmas .btn-retry{border-color:var(--xm-pine);color:var(--xm-pine)}
+.xmas .btn-cta.kit-cta{background:var(--xm-pine);color:#fff;border-color:var(--xm-pine)}
+.xmas .btn-cta.kit-cta .cta-sub{color:rgba(255,255,255,.72)}
+.xmas .btn-pull{background:var(--xm-red);color:#fff}
+/* 가챠 머신 꼭대기에 산타 모자 */
+.xmas .machine::before{content:'';position:absolute;z-index:3;left:22%;top:-8%;width:30%;aspect-ratio:100/84;pointer-events:none;transform:rotate(-14deg);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 84'%3E%3Cpath d='M10 66C14 30 34 8 70 12c-8 8-6 22 2 54z' fill='%23C8323B' stroke='%23111' stroke-width='4' stroke-linejoin='round'/%3E%3Crect x='4' y='60' width='92' height='20' rx='10' fill='%23fff' stroke='%23111' stroke-width='4'/%3E%3Ccircle cx='72' cy='12' r='9' fill='%23fff' stroke='%23111' stroke-width='4'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
 </head>
 <body>
@@ -2053,7 +2126,7 @@ function burstConfetti(cfg){
   setTimeout(()=>{ layer.innerHTML=''; },dur+700);
 }
 /* 캡슐 색 팔레트 (돔 장식 + 배출 캡슐 공용). 등수와 무관 — 결과 숫자가 뜨기 전에는 등수를 알 수 없게 */
-const CAPSULE_COLS=['#FF8FB8','#43D1A8','#5AAEFF','#FFD43B','#A98BFF','#FF9A3C'];
+const CAPSULE_COLS=document.documentElement.classList.contains('xmas')?['#C8323B','#2F6B4A','#E3B341','#8FB3C9','#7A1F2B','#4C8B6A']:['#FF8FB8','#43D1A8','#5AAEFF','#FFD43B','#A98BFF','#FF9A3C'];
 function fillDome(){
   const box=$('domeCapsulesSvg'); if(box.dataset.filled)return; box.dataset.filled='1';
   const cols=CAPSULE_COLS;
@@ -2270,6 +2343,22 @@ if(window.visualViewport){
   window.visualViewport.addEventListener('resize',setAppHeight);
   window.visualViewport.addEventListener('scroll',setAppHeight);
 }
+
+/* 홀리데이 눈: 결정 모양 3겹(뒤 18개 작게·흐리게 / 앞 7개 크게·화면 위). 색은 아이스블루·파인·골드·크랜베리 단색 */
+(function(){
+  if(!document.documentElement.classList.contains('xmas'))return;
+  var r=Math.random,cols=['#8FB3C9','#8FB3C9','#1F3D2E','#B8914A','#A3262F'],st=document.querySelector('.stage');
+  function layer(cls,n,smin,smax,o,bl,dmin,dmax){
+    var w=document.createElement('div');w.className='xmas-snow '+cls;w.setAttribute('aria-hidden','true');
+    for(var i=0;i<n;i++){var f=document.createElement('i'),b=document.createElement('b');
+      f.style.cssText='--x:'+(r()*96)+'%;--s:'+(smin+r()*(smax-smin))+'px;--d:'+(dmin+r()*(dmax-dmin))+'s;--dl:-'+(r()*dmax)+'s';
+      b.style.cssText='--c:'+cols[i%cols.length]+';--o:'+(o*(.7+r()*.3))+';--bl:'+bl+'px;--sw:'+(3+r()*3)+'s';
+      f.appendChild(b);w.appendChild(f);}
+    st.parentNode.insertBefore(w,st.nextSibling);
+  }
+  layer('back',18,12,26,.5,.6,16,26);
+  layer('front',7,34,58,.38,1.6,9,14);
+})();
 </script>
 </body>
 </html>
