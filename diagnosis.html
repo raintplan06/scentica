@@ -14,9 +14,9 @@
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Ctext x='32' y='45' font-family='Pretendard,sans-serif' font-size='40' fill='%23FFFFFF' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <script>
-/* 연말 시즌(11/15~1/5)에만 켜지는 홀리데이 테마. 미리보기: ?xmas=1, 끄기: ?xmas=0 */
+/* 연말·새해 시즌(11/15~1/31)에만 켜지는 홀리데이 테마. 미리보기: ?xmas=1, 끄기: ?xmas=0 */
 (function(){var q=new URLSearchParams(location.search).get('xmas'),d=new Date(),m=d.getMonth()+1,dd=d.getDate();
-var on=q==='1'||(q!=='0'&&((m===11&&dd>=15)||m===12||(m===1&&dd<=5)));
+var on=q==='1'||(q!=='0'&&((m===11&&dd>=15)||m===12||m===1));
 if(on)document.documentElement.classList.add('xmas');})();
 </script>
 <style>
@@ -582,6 +582,27 @@ html[lang="ja"] .store{font-size:9.5px;padding:13px 17px}
 /* 가챠 머신 꼭대기에 산타 모자 */
 .xmas .machine::before{content:'';position:absolute;z-index:3;left:22%;top:-8%;width:30%;aspect-ratio:100/84;pointer-events:none;transform:rotate(-14deg);
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 84'%3E%3Cpath d='M10 66C14 30 34 8 70 12c-8 8-6 22 2 54z' fill='%23C8323B' stroke='%23111' stroke-width='4' stroke-linejoin='round'/%3E%3Crect x='4' y='60' width='92' height='20' rx='10' fill='%23fff' stroke='%23111' stroke-width='4'/%3E%3Ccircle cx='72' cy='12' r='9' fill='%23fff' stroke='%23111' stroke-width='4'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* ---- 새해 에디션: 위 홀리데이 규칙을 덮어쓴다 ---- */
+:root.xmas{--xm-red:#B0303A;--xm-pine:#16213F;--xm-gold:#B8914A;--intro-accent:#16213F;--accent:#16213F;--accent-soft:rgba(22,33,63,.4);--intro-line:rgba(184,145,74,.5)}
+.xmas #scr-intro::before{color:rgba(184,145,74,.13)}
+.xmas .intro-eyebrow::after{content:' · 2026 → 2027';color:#8C6A2A}
+.xmas .intro-sub::after{content:'GOODBYE 2026 · HELLO 2027\A 새해에도 좋은 향기 가득하세요';white-space:pre-line;color:#8C6A2A;line-height:2}
+.xmas:lang(en) .intro-sub::after{content:'GOODBYE 2026 · HELLO 2027\A Wishing you a fragrant new year'}
+.xmas:lang(zh) .intro-sub::after{content:'GOODBYE 2026 · HELLO 2027\A 愿新的一年芬芳满溢'}
+.xmas:lang(ja) .intro-sub::after{content:'GOODBYE 2026 · HELLO 2027\A 香り豊かな新年になりますように'}
+.xmas .stage:has(#scr-intro.on)::before{clip-path:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%20300%27%20fill%3D%27none%27%3E%3Cg%20transform%3D%27translate%28150%2095%29%27%20stroke%3D%27%23B8914A%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20transform%3D%27rotate%280.0%29%27%20d%3D%27M0%20-30V-78%27/%3E%3Cpath%20transform%3D%27rotate%2818.0%29%27%20d%3D%27M0%20-30V-56%27/%3E%3Cpath%20transform%3D%27rotate%2836.0%29%27%20d%3D%27M0%20-30V-78%27/%3E%3Cpath%20transform%3D%27rotate%2854.0%29%27%20d%3D%27M0%20-30V-56%27/%3E%3Cpath%20transform%3D%27rotate%2872.0%29%27%20d%3D%27M0%20-30V-78%27/%3E%3Cpath%20transform%3D%27rotate%2890.0%29%27%20d%3D%27M0%20-30V-56%27/%3E%3Cpath%20transform%3D%27rotate%28108.0%29%27%20d%3D%27M0%20-30V-78%27/%3E%3Cpath%20transform%3D%27rotate%28126.0%29%27%20d%3D%27M0%20-30V-56%27/%3E%3Cpath%20transform%3D%27rotate%28144.0%29%27%20d%3D%27M0%20-30V-78%27/%3E%3Cpath%20transform%3D%27rotate%28162.0%29%27%20d%3D%27M0%20-30V-56%27/%3E%3Cpath%20transform%3D%27rotate%28180.0%29%27%20d%3D%27M0%20-30V-78%27/%3E%3Cpath%20transform%3D%27rotate%28198.0%29%27%20d%3D%27M0%20-30V-56%27/%3E%3Cpath%20transform%3D%27rotate%28216.0%29%27%20d%3D%27M0%20-30V-78%27/%3E%3Cpath%20transform%3D%27rotate%28234.0%29%27%20d%3D%27M0%20-30V-56%27/%3E%3Cpath%20transform%3D%27rotate%28252.0%29%27%20d%3D%27M0%20-30V-78%27/%3E%3Cpath%20transform%3D%27rotate%28270.0%29%27%20d%3D%27M0%20-30V-56%27/%3E%3Cpath%20transform%3D%27rotate%28288.0%29%27%20d%3D%27M0%20-30V-78%27/%3E%3Cpath%20transform%3D%27rotate%28306.0%29%27%20d%3D%27M0%20-30V-56%27/%3E%3Cpath%20transform%3D%27rotate%28324.0%29%27%20d%3D%27M0%20-30V-78%27/%3E%3Cpath%20transform%3D%27rotate%28342.0%29%27%20d%3D%27M0%20-30V-56%27/%3E%3Ccircle%20r%3D%273%27%20fill%3D%27%23B8914A%27%20stroke%3D%27none%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2862%20172%29%27%20stroke%3D%27%2316213F%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20transform%3D%27rotate%280.0%29%27%20d%3D%27M0%20-16V-42%27/%3E%3Cpath%20transform%3D%27rotate%2822.5%29%27%20d%3D%27M0%20-16V-30%27/%3E%3Cpath%20transform%3D%27rotate%2845.0%29%27%20d%3D%27M0%20-16V-42%27/%3E%3Cpath%20transform%3D%27rotate%2867.5%29%27%20d%3D%27M0%20-16V-30%27/%3E%3Cpath%20transform%3D%27rotate%2890.0%29%27%20d%3D%27M0%20-16V-42%27/%3E%3Cpath%20transform%3D%27rotate%28112.5%29%27%20d%3D%27M0%20-16V-30%27/%3E%3Cpath%20transform%3D%27rotate%28135.0%29%27%20d%3D%27M0%20-16V-42%27/%3E%3Cpath%20transform%3D%27rotate%28157.5%29%27%20d%3D%27M0%20-16V-30%27/%3E%3Cpath%20transform%3D%27rotate%28180.0%29%27%20d%3D%27M0%20-16V-42%27/%3E%3Cpath%20transform%3D%27rotate%28202.5%29%27%20d%3D%27M0%20-16V-30%27/%3E%3Cpath%20transform%3D%27rotate%28225.0%29%27%20d%3D%27M0%20-16V-42%27/%3E%3Cpath%20transform%3D%27rotate%28247.5%29%27%20d%3D%27M0%20-16V-30%27/%3E%3Cpath%20transform%3D%27rotate%28270.0%29%27%20d%3D%27M0%20-16V-42%27/%3E%3Cpath%20transform%3D%27rotate%28292.5%29%27%20d%3D%27M0%20-16V-30%27/%3E%3Cpath%20transform%3D%27rotate%28315.0%29%27%20d%3D%27M0%20-16V-42%27/%3E%3Cpath%20transform%3D%27rotate%28337.5%29%27%20d%3D%27M0%20-16V-30%27/%3E%3Ccircle%20r%3D%273%27%20fill%3D%27%2316213F%27%20stroke%3D%27none%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28182%20220%29%27%20stroke%3D%27%23B0303A%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20transform%3D%27rotate%280.0%29%27%20d%3D%27M0%20-11V-30%27/%3E%3Cpath%20transform%3D%27rotate%2830.0%29%27%20d%3D%27M0%20-11V-22%27/%3E%3Cpath%20transform%3D%27rotate%2860.0%29%27%20d%3D%27M0%20-11V-30%27/%3E%3Cpath%20transform%3D%27rotate%2890.0%29%27%20d%3D%27M0%20-11V-22%27/%3E%3Cpath%20transform%3D%27rotate%28120.0%29%27%20d%3D%27M0%20-11V-30%27/%3E%3Cpath%20transform%3D%27rotate%28150.0%29%27%20d%3D%27M0%20-11V-22%27/%3E%3Cpath%20transform%3D%27rotate%28180.0%29%27%20d%3D%27M0%20-11V-30%27/%3E%3Cpath%20transform%3D%27rotate%28210.0%29%27%20d%3D%27M0%20-11V-22%27/%3E%3Cpath%20transform%3D%27rotate%28240.0%29%27%20d%3D%27M0%20-11V-30%27/%3E%3Cpath%20transform%3D%27rotate%28270.0%29%27%20d%3D%27M0%20-11V-22%27/%3E%3Cpath%20transform%3D%27rotate%28300.0%29%27%20d%3D%27M0%20-11V-30%27/%3E%3Cpath%20transform%3D%27rotate%28330.0%29%27%20d%3D%27M0%20-11V-22%27/%3E%3Ccircle%20r%3D%273%27%20fill%3D%27%23B0303A%27%20stroke%3D%27none%27/%3E%3C/g%3E%3Cpath%20d%3D%27M150%20182q-6%2050%202%20112%27%20stroke%3D%27%23B8914A%27%20stroke-width%3D%271.6%27%20stroke-dasharray%3D%272%208%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E") center/contain no-repeat;width:min(62vw,300px);height:min(40vh,370px);top:40px;right:max(0px,calc(50% - 320px));opacity:1}
+.xmas .btn-start{background:#16213F;box-shadow:0 0 0 1px #16213F,inset 0 0 0 1.5px #B8914A,0 14px 28px rgba(22,33,63,.24)}
+.xmas .store.sel{background:rgba(22,33,63,.07)}
+.xmas .stage::after{height:4px;background:#B8914A}
+.xmas .prog{background:rgba(184,145,74,.2)} .xmas .prog i{background:#B8914A}
+.xmas .q-title::before,.xmas .r-head::before{-webkit-mask:none;mask:none;width:46px;height:46px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-40%20-40%2080%2080%27%3E%3Cg%20transform%3D%27translate%280%200%29%27%20stroke%3D%27%23B8914A%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20transform%3D%27rotate%280.0%29%27%20d%3D%27M0%20-14V-38%27/%3E%3Cpath%20transform%3D%27rotate%2830.0%29%27%20d%3D%27M0%20-14V-27%27/%3E%3Cpath%20transform%3D%27rotate%2860.0%29%27%20d%3D%27M0%20-14V-38%27/%3E%3Cpath%20transform%3D%27rotate%2890.0%29%27%20d%3D%27M0%20-14V-27%27/%3E%3Cpath%20transform%3D%27rotate%28120.0%29%27%20d%3D%27M0%20-14V-38%27/%3E%3Cpath%20transform%3D%27rotate%28150.0%29%27%20d%3D%27M0%20-14V-27%27/%3E%3Cpath%20transform%3D%27rotate%28180.0%29%27%20d%3D%27M0%20-14V-38%27/%3E%3Cpath%20transform%3D%27rotate%28210.0%29%27%20d%3D%27M0%20-14V-27%27/%3E%3Cpath%20transform%3D%27rotate%28240.0%29%27%20d%3D%27M0%20-14V-38%27/%3E%3Cpath%20transform%3D%27rotate%28270.0%29%27%20d%3D%27M0%20-14V-27%27/%3E%3Cpath%20transform%3D%27rotate%28300.0%29%27%20d%3D%27M0%20-14V-38%27/%3E%3Cpath%20transform%3D%27rotate%28330.0%29%27%20d%3D%27M0%20-14V-27%27/%3E%3Ccircle%20r%3D%273%27%20fill%3D%27%23B8914A%27%20stroke%3D%27none%27/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.xmas .opt.sel{background:rgba(22,33,63,.06)} .xmas .chip{background:rgba(22,33,63,.07)}
+.xmas .rcard.first{border-color:#B8914A;background:#FDF9F0;box-shadow:0 12px 32px rgba(184,145,74,.18)}
+.xmas .r-notice{background:rgba(184,145,74,.08);border-color:rgba(184,145,74,.45)}
+.xmas .machine::before{left:24%;top:-6%;width:21%;aspect-ratio:100/104;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20104%27%3E%3Cpath%20d%3D%27M50%2014L84%2092Q50%20104%2016%2092Z%27%20fill%3D%27%2316213F%27%20stroke%3D%27%23111%27%20stroke-width%3D%274%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2713%27%20r%3D%2710%27%20fill%3D%27%23E3C27A%27%20stroke%3D%27%23111%27%20stroke-width%3D%274%27/%3E%3Ctext%20x%3D%2750%27%20y%3D%2780%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%27%20font-weight%3D%27700%27%20font-size%3D%2719%27%20fill%3D%27%23E3C27A%27%3E2027%3C/text%3E%3C/svg%3E") center/contain no-repeat}
+.xmas-snow b{-webkit-mask:none;mask:none;width:45%;height:100%;margin:auto;border-radius:2px}
+.xmas-snow i:nth-child(3n) b{width:100%;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 </style>
 </head>
 <body>
@@ -2126,7 +2147,7 @@ function burstConfetti(cfg){
   setTimeout(()=>{ layer.innerHTML=''; },dur+700);
 }
 /* 캡슐 색 팔레트 (돔 장식 + 배출 캡슐 공용). 등수와 무관 — 결과 숫자가 뜨기 전에는 등수를 알 수 없게 */
-const CAPSULE_COLS=document.documentElement.classList.contains('xmas')?['#C8323B','#2F6B4A','#E3B341','#8FB3C9','#7A1F2B','#4C8B6A']:['#FF8FB8','#43D1A8','#5AAEFF','#FFD43B','#A98BFF','#FF9A3C'];
+const CAPSULE_COLS=document.documentElement.classList.contains('xmas')?['#16213F','#D9B362','#B0303A','#EFE6CF','#3D5A99','#B8914A']:['#FF8FB8','#43D1A8','#5AAEFF','#FFD43B','#A98BFF','#FF9A3C'];
 function fillDome(){
   const box=$('domeCapsulesSvg'); if(box.dataset.filled)return; box.dataset.filled='1';
   const cols=CAPSULE_COLS;
@@ -2347,7 +2368,7 @@ if(window.visualViewport){
 /* 홀리데이 눈: 결정 모양 3겹(뒤 18개 작게·흐리게 / 앞 7개 크게·화면 위). 색은 아이스블루·파인·골드·크랜베리 단색 */
 (function(){
   if(!document.documentElement.classList.contains('xmas'))return;
-  var r=Math.random,cols=['#8FB3C9','#8FB3C9','#1F3D2E','#B8914A','#A3262F'],st=document.querySelector('.stage');
+  var r=Math.random,cols=['#B8914A','#D9B362','#16213F','#B8914A','#B0303A'],st=document.querySelector('.stage');
   function layer(cls,n,smin,smax,o,bl,dmin,dmax){
     var w=document.createElement('div');w.className='xmas-snow '+cls;w.setAttribute('aria-hidden','true');
     for(var i=0;i<n;i++){var f=document.createElement('i'),b=document.createElement('b');
@@ -2356,8 +2377,8 @@ if(window.visualViewport){
       f.appendChild(b);w.appendChild(f);}
     st.parentNode.insertBefore(w,st.nextSibling);
   }
-  layer('back',18,12,26,.5,.6,16,26);
-  layer('front',7,34,58,.38,1.6,9,14);
+  layer('back',20,7,15,.75,0,14,24);
+  layer('front',6,16,24,.45,1,10,15);
 })();
 </script>
 </body>
